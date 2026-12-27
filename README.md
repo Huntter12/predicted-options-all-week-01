@@ -37,7 +37,7 @@ shape is steady delta with the smallest possible bleed.
   estimated from the option chain itself (midpoint of the finest
   strike-spacing band, where strikes list $1 apart around the money),
   a listed deep-ITM strike is chosen, and entry is a geometric limit
-  ladder — bid cap/64, double every cycle, cancel/repost, never above
+  ladder — bid cap/32, double every cycle, cancel/repost, never above
   the premium cap. A buy fills at the ask, so the ladder discovers the
   touch empirically and a fill certifies the premium was in budget.
   A full ladder without a fill steps the strike 7% closer and retries.
@@ -60,8 +60,9 @@ shape is steady delta with the smallest possible bleed.
 
 - Expiry preference: 29 Jan 2027, then 22 Jan / 5 Feb / 19 Feb /
   15 Jan 2027 — always at least 11 days past the deadline.
-- Ladder: 7 geometric steps from cap/64 to cap, one step per
-  5-minute cycle, cancel/repost each cycle, max 3 strike rounds.
+- Ladder: 6 geometric steps from cap/32 to cap, one step per
+  5-minute cycle, cancel/repost each cycle, max 3 strike rounds —
+  the full ladder completes inside ~25 minutes of the open.
 - Profit lock: equity ≥ $101,200 (+1.2%) flattens everything and
   stays flat. Halt: equity ≤ $98,200 (−1.8%) does the same.
 - No short options, no market buys, no orders outside

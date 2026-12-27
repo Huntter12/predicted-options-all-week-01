@@ -31,7 +31,7 @@ First-principles shape of this bot
   itself (the midpoint of the finest strike-spacing band, where strikes
   are listed $1 apart around the money), a deep-ITM strike is chosen
   from listed strikes, and entry is a geometric limit ladder: bid
-  cap/64, double every cycle, cancel/repost, never above the premium
+  cap/32, double every cycle, cancel/repost, never above the premium
   cap. A buy fills at the ask, so the ladder discovers the touch
   empirically and a fill certifies the premium was inside budget; a
   non-fill costs nothing. If a full ladder does not fill, the strike
@@ -75,7 +75,9 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.3
 START_EQUITY = 100_000.0
 PROFIT_LOCK_EQUITY = 101_200.0   # +1.2%: flatten, lock the week
 HALT_EQUITY = 98_200.0           # -1.8%: flatten, cap the tail
-LADDER_STEPS = 7                 # cap/64, cap/32, ..., cap
+LADDER_STEPS = 6                 # cap/32, cap/16, ..., cap: full ladder
+                                 # inside ~25 minutes of the open, so the
+                                 # book is on for most of session one
 STRIKE_STEP_UP = 0.07            # fallback strike moves this much closer
 MAX_STRIKE_ROUNDS = 3
 
